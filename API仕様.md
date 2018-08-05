@@ -133,3 +133,15 @@ Web UI がオブジェクトを追加する場合は以下のように呼び出�
 	  .then(result => {
 	    // 登録に成功したときの処理
 	    })
+
+## 問い合わせ処理
+Web UI が一覧表示する場合は以下のように呼び出す。
+
+	seList = node.searchServiceEngine("Dadget",{database:"alerts"});
+	if (seList.length != 1) {
+	//TODO エラー処理
+	}
+	dadget = seList[0];
+	dadget.query({alertClass:"EvacuationOrder", date:{$gt:"2017-08-07T10:23:24"}}).then((resultSet) => {
+	//検索完了後の処理
+	});
