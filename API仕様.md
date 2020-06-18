@@ -73,12 +73,19 @@ count メソッドはクエリルータを呼び出して、問い合わせを�
 |csnMode|"strict"/"latest"|任意|問い合わせの前提CSNの意味付け|
 
 ## addUpdateListenerメソッド
-addUpdateListener メソッドはデータベースの更新通知のリスナを登録する。
+addUpdateListener メソッドはデータベースの更新通知のリスナを登録し、removeUpdateListener に渡すための id を返す。
 
 |引数名|値域|フラグ|仕様|
 |---|---|---|---|
 |listener|関数|必須|更新があった場合、csn を引数にしてこの関数を呼び出す|
 |minInterval|数値|任意|通知の間隔の最小値をミリ秒で指定|
+
+## removeUpdateListenerメソッド
+removeUpdateListener メソッドはデータベースの更新通知のリスナを解除する。
+
+|引数名|値域|フラグ|仕様|
+|---|---|---|---|
+|id|文字列|必須|addUpdateListener で登録したときの戻り値|
 
 ## 複数のサブセットに対する検索
 Dadget は複数のサブセットに対して検索を行うため、サブセットのメタデータに従って問い合わせを行い、結果を合成する。具体的には、以下の手順となる。
