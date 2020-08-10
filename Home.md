@@ -13,3 +13,4 @@ Dadget は、複数のサービスエンジンが相互作用することで実�
 * [API仕様](https://github.com/chip-in/dadget/wiki/API%E4%BB%95%E6%A7%98)
 * [構成情報](https://github.com/chip-in/dadget/wiki/%E6%A7%8B%E6%88%90%E6%83%85%E5%A0%B1)
 * [複製同期](https://github.com/chip-in/dadget/wiki/%E8%A4%87%E8%A3%BD%E5%90%8C%E6%9C%9F)
+* [コマンド](https://github.com/chip-in/dadget/wiki/%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89)
