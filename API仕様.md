@@ -16,14 +16,47 @@
 # API(Dadget)
 更新APIとクリルータ機能を提供するAPIである。execメソッド（更新API）とqueryメソッド（クエリルータ）を提供する。
 
+
+## (static) getDb メソッド
+getDb メソッドは指定されたデータベース名の dadget を取得する。
+|引数名|値域|フラグ|仕様|
+|---|---|---|---|
+|node|ResourceNode|必須|ResourceNodeオブジェクト|
+|database|string|必須|データベース名|
+
+## (static) execTransaction メソッド
+アトミックな更新に対応するトランザクションを実行する。
+
+|引数名|値域|フラグ|仕様|
+|---|---|---|---|
+|node|ResourceNode|必須|ResourceNodeオブジェクト|
+|databases|stringの配列|必須|更新するデータベース名のリスト|
+|callback|(...seList: Dadget[]) => Promise<void>|必須|更新するデータベースのdadgetを受け取りPromiseを返すコールバック|
+
 ## exec メソッド
-execメソッドはコンテキストマネージャの Rest API を呼び出してトランザクション要求を実行する。
+exec メソッドはコンテキストマネージャの Rest API を呼び出してトランザクション要求を実行する。
 成功すると、トランザクションオブジェクトを返す。以下の引数を取る。また、トランザクション要求のコミットに成功すると、これをトランザクションログに追加し、サブセットの更新マネージャやスレーブのコンテキストマネージャに向けてpublishする。
 
 |引数名|値域|フラグ|仕様|
 |---|---|---|---|
 |csn|整数|必須|トランザクションの前提となるコンテキスト通番(トランザクションの type が "insert" のときは 0 を指定できる。それ以外の場合は、 更新するオブジェクトを取得した query メソッドを実行した時の結果オブジェクトのcsn。)|
 |request|トランザクション要求|必須|トランザクションの内容を持つオブジェクト|
+
+## execMany メソッド
+execMany メソッドはコンテキストマネージャの Rest API を呼び出して複数のトランザクション要求を実行する。
+
+|引数名|値域|フラグ|仕様|
+|---|---|---|---|
+|csn|整数|必須|トランザクションの前提となるコンテキスト通番(トランザクションの type が "insert" のときは 0 を指定できる。それ以外の場合は、 更新するオブジェクトを取得した query メソッドを実行した時の結果オブジェクトのcsn。)|
+|requests|トランザクション要求の配列|必須|トランザクションの内容を持つオブジェクトの配列|
+
+## updateMany メソッド
+updateMany メソッドはクエリーで取得した結果に対し更新オペレーターを適用して更新する。
+
+|引数名|値域|フラグ|仕様|
+|---|---|---|---|
+|query|オブジェクト|必須|mongoDBと同じクエリーオブジェクト|
+|operator|オブジェクト|必須|更新内容を記述するオペレータ。意味はmongoDB に準ずる。|
 
 ## トランザクション要求(TransactionRequest)
 トランザクション要求には insert, update, delete の三種類がある。オブジェクトの属性は以下の通り。
@@ -146,6 +179,7 @@ Dadget は複数のサブセットに対して検索を行うため、サブセ�
 Web UI がオブジェクトを追加する場合は以下のように呼び出す。
 
 	id = uuidGen();
+	dadget = Dadget.getDb(node, "alerts");
 	dadget.exec(0,{
 	  type:"insert",
 	  target: id,
@@ -157,16 +191,28 @@ Web UI がオブジェクトを追加する場合は以下のように呼び出�
 	  })
 	  .then(result => {
 	    // 登録に成功したときの処理
+	  })
+
+トランザクションを使用する場合
+
+	id = uuidGen();
+	Dadget.execTransaction(node, ["alerts"], (alerts) => {
+	  return alerts.exec(0,{
+	    type:"insert",
+	    target: id,
+	    new: {
+	      alertClass:"EvacuationOrder",
+	      date:"2017-08-07T10:23:24",
+	      title: "土砂災害の危険性に対する避難準備"
+	      // 省略
 	    })
+	})
 
 ## 問い合わせ処理
 Web UI が一覧表示する場合は以下のように呼び出す。
 
-	seList = node.searchServiceEngine("Dadget",{database:"alerts"});
-	if (seList.length != 1) {
-	//TODO エラー処理
-	}
-	dadget = seList[0];
-	dadget.query({alertClass:"EvacuationOrder", date:{$gt:"2017-08-07T10:23:24"}}).then((resultSet) => {
-	//検索完了後の処理
+	dadget = Dadget.getDb(node, "alerts");
+	dadget.query({alertClass:"EvacuationOrder", date:{$gt:"2017-08-07T10:23:24"}})
+	.then((resultSet) => {
+	  //検索完了後の処理
 	});
