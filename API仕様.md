@@ -31,7 +31,7 @@ getDb メソッドは指定されたデータベース名の dadget を取得す
 |---|---|---|---|
 |node|ResourceNode|必須|ResourceNodeオブジェクト|
 |databases|stringの配列|必須|更新するデータベース名のリスト|
-|callback|(...seList: Dadget[]) => Promise<void>|必須|更新するデータベースのdadgetを受け取りPromiseを返すコールバック|
+|callback|(dadget1, dadget2, ...) => Promise<void>|必須|更新するデータベースのdadgetを受け取りPromiseを返すコールバック|
 
 ## exec メソッド
 exec メソッドはコンテキストマネージャの Rest API を呼び出してトランザクション要求を実行する。
