@@ -26,7 +26,7 @@ getDb メソッドは指定されたデータベース名の dadget を取得す
 
 ## (static) execTransaction メソッド
 アトミックな更新に対応するトランザクションを実行する。
-callbackがPromise.reject返すか、またはPromise内でthrowを投げた場合にロールバックされる。
+callback が Promise.reject を返すか、または Promise 内で例外を投げた場合にロールバックされる。
 execMany 及び updateMany は暗黙のトランザクションが行われなくなるため、エラーの場合は処理が途中まで実行された状態の可能性がある。
 
 |引数名|値域|フラグ|仕様|
