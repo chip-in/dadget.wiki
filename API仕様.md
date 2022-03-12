@@ -64,6 +64,24 @@ updateMany メソッドはクエリーで取得した結果に対し更新オペ
 |query|オブジェクト|必須|mongoDBと同じクエリーオブジェクト|
 |operator|オブジェクト|必須|更新内容を記述するオペレータ。意味はmongoDB に準ずる。|
 
+オペレータは下記に対応している。
+* $currentDate
+* $inc
+* $min
+* $max
+* $mul
+* $rename
+* $set
+* $setOnInsert
+* $unset
+* $addToSet
+* $pop
+* $push
+* $pushAll
+* $pull
+* $pullAll
+* $bit
+
 ## トランザクション要求(TransactionRequest)
 トランザクション要求には insert, update, delete の三種類がある。オブジェクトの属性は以下の通り。
 
