@@ -162,6 +162,22 @@ removeUpdateListener メソッドはデータベースの更新通知のリス�
 |---|---|---|---|
 |id|文字列|必須|addUpdateListener で登録したときの戻り値|
 
+## fetchUpdateDetailsメソッド
+fetchUpdateDetails メソッドは指定されたcsnでの更新内容を取得する。
+
+|引数名|値域|フラグ|仕様|
+|---|---|---|---|
+|csn|数値|必須|UpdateListenerで受け取ったcsn|
+
+fetchUpdateDetails メソッドは下記のオブジェクトの配列を返す。
+
+|属性名|値域|仕様|
+|---|---|---|
+|type|文字列|insert, update, delete, upsert, replace, truncate等|
+|target|ID文字列|オブジェクトの_id属性の値|
+|csn|数値|CSN|
+|data|オブジェクト|対象データ|
+
 ## clearメソッド
 clear メソッドはデータを削除し、空にする。
 
