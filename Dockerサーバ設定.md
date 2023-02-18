@@ -20,3 +20,4 @@ https://github.com/chip-in/dadget/blob/main/docker-server/docker-compose.yml
 |MONGODB_SSL_CA|MongoDB接続オプションのsslCA|
 |MONGODB_TLS_INSECURE|MongoDB接続オプションのtlsInsecure|
 |MONGODB_USE_TRANSACTION|1の場合MongoDBのトランザクションを使用する。MongoDBはレプリカセット構成でなければならない。|
+|MONGODB_{XXX}|{XXX}部分にMongoDB接続オプションを指定して設定可能|
