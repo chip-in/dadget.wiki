@@ -178,6 +178,12 @@ fetchUpdateDetails メソッドは下記のオブジェクトの配列を返す�
 |csn|数値|CSN|
 |data|オブジェクト|対象データ|
 
+## fetchLatestCsnメソッド
+fetchLatestCsn メソッドは最新のCSNを取得する。
+
+|引数名|値域|フラグ|仕様|
+|---|---|---|---|
+
 ## clearメソッド
 clear メソッドはデータを削除し、空にする。
 
